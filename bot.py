@@ -71,6 +71,7 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         keyboard = [[InlineKeyboardButton("💳 Payment Done", callback_data="paid")]]
         text = (
             "💳 Payment QR\n\n"
+            "💰 कुल Payment: ₹699\n\n"
             "नीचे दिए गए QR को Google Pay / PhonePe / Paytm से scan करें। "
             "Payment करने के बाद Payment Done दबाकर screenshot भेजें।\n\n"
             "⚠️ Payment verify होने के बाद ही confirmation मिलेगा।"
@@ -105,7 +106,7 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if action == "approve":
             await context.bot.send_message(
                 chat_id=int(user_id),
-                text="✅ आपका payment Admin द्वारा verify कर दिया गया है। धन्यवाद! नीचे दिए गए बटन से हमारे Telegram Channel/Group में जुड़ें।",
+                text="✅ आपका ₹699 payment Admin द्वारा verify कर दिया गया है। धन्यवाद! नीचे दिए गए बटन से हमारे Telegram Channel/Group में जुड़ें।",
                 reply_markup=InlineKeyboardMarkup([[
                     InlineKeyboardButton("🚀 Join Telegram Channel", url=JOIN_LINK)
                 ]])
@@ -160,6 +161,7 @@ async def photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 f"Name: {user.full_name}\n"
                 f"Username: @{user.username or 'none'}\n"
                 f"User ID: {user.id}\n\n"
+                "Payment Amount: ₹699\n"
                 "Payment को अपने UPI app/bank में verify करके ही Approve करें।"
             ),
             reply_markup=InlineKeyboardMarkup(keyboard)
