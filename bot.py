@@ -10,6 +10,7 @@ from telegram.ext import (
 )
 
 logging.basicConfig(level=logging.INFO)
+# deployment marker: admin-approval-v1
 TOKEN = os.getenv("BOT_TOKEN") or os.getenv("TELEGRAM_BOT_TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 QR_FILE_ID = os.getenv("QR_FILE_ID", "").strip()
