@@ -14,6 +14,7 @@ logging.basicConfig(level=logging.INFO)
 TOKEN = os.getenv("BOT_TOKEN") or os.getenv("TELEGRAM_BOT_TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 QR_FILE_ID = os.getenv("QR_FILE_ID", "").strip()
+JOIN_LINK = "https://t.me/+HQbxbBhwfC5lMzE1"
 DATA_FILE = Path("bot_data.json")
 
 WELCOME = """🎉 Welcome to USA YouTube Growth!
@@ -104,7 +105,10 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if action == "approve":
             await context.bot.send_message(
                 chat_id=int(user_id),
-                text="✅ आपका payment Admin द्वारा verify कर दिया गया है। धन्यवाद! आगे की जानकारी के लिए @emirnoiryt से संपर्क करें।"
+                text="✅ आपका payment Admin द्वारा verify कर दिया गया है। धन्यवाद! नीचे दिए गए बटन से हमारे Telegram Channel/Group में जुड़ें।",
+                reply_markup=InlineKeyboardMarkup([[
+                    InlineKeyboardButton("🚀 Join Telegram Channel", url=JOIN_LINK)
+                ]])
             )
             await query.edit_message_caption(
                 caption=(query.message.caption or "") + "\n\n✅ APPROVED by Admin",
