@@ -109,7 +109,6 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 caption=(query.message.caption or "") + "\n\n✅ APPROVED by Admin",
                 reply_markup=None
             )
-            await query.answer("Payment approved.")
         else:
             await context.bot.send_message(
                 chat_id=int(user_id),
@@ -119,7 +118,6 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 caption=(query.message.caption or "") + "\n\n❌ REJECTED by Admin",
                 reply_markup=None
             )
-            await query.answer("Payment rejected.")
 
 async def photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     photo = update.message.photo[-1]
