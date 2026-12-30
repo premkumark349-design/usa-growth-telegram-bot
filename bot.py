@@ -17,24 +17,26 @@ QR_FILE_ID = os.getenv("QR_FILE_ID", "").strip()
 JOIN_LINK = "https://t.me/+Xsmsb0Nn1L8xYThl"
 DATA_FILE = Path("bot_data.json")
 
-WELCOME = """🎉 Welcome to USA YouTube Growth!
+WELCOME = """🎉 Welcome to USA YouTube Growth! 🇺🇸
+
+🚀 अब अपना USA YouTube Channel Grow करना हुआ आसान!
 
 यहाँ आपको मिलेगा:
 
-✅ Channel Setup — A to Z
-✅ New USA 🇺🇸 YouTube Channel Setup
-✅ 0 Views Problem Solution
-✅ Best USA Upload Time
-✅ USA Content Ideas & Trends
-✅ USA Audience Targeting
-✅ Video Editing Process
-✅ Monetization Tips
-✅ USA Video Upload Strategy
-✅ 6000+ HD Car Crash Gameplay Videos
+✅ Channel Setup — Complete A to Z Guide
+🇺🇸 New USA YouTube Channel Setup
+👁️ 0 Views Problem Solution
+⏰ Best USA Upload Time
+🔥 USA Content Ideas & Latest Trends
+🎯 USA Audience Targeting
+🎬 Video Editing Tutorials
+💰 Monetization Tips & Strategies
+📈 USA Video Upload Strategy
+🚗 6000+ HD Car Crash Gameplay Videos
 
-📩 DM: @emirnoiryt
+🔥 सीखें, बनाएं और अपने USA YouTube Channel को Grow करें!
 
-आगे बढ़ने के लिए Continue दबाएँ 👇"""
+👇 आगे बढ़ने के लिए Continue दबाएँ!"""
 
 def load_data():
     try:
