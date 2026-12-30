@@ -3,7 +3,7 @@ import logging
 import os
 from pathlib import Path
 
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Bot, Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import (
     Application, CommandHandler, CallbackQueryHandler, MessageHandler,
     ContextTypes, filters
@@ -54,6 +54,21 @@ def save_data(data):
 
 def is_admin(update: Update) -> bool:
     return bool(ADMIN_ID and update.effective_user and update.effective_user.id == ADMIN_ID)
+
+async def delete_message_later(context: ContextTypes.DEFAULT_TYPE):
+    chat_id, message_id = context.job.data
+    try:
+        await context.bot.delete_message(chat_id=chat_id, message_id=message_id)
+    except Exception as exc:
+        logging.info("Could not auto-delete message %s in chat %s: %s", message_id, chat_id, exc)
+
+async def track_incoming_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    message = update.effective_message
+    if message:
+        context.job_queue.run_once(
+            delete_message_later, when=7200,
+            data=(message.chat_id, message.message_id)
+        )
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     data = load_data()
@@ -214,6 +229,29 @@ def main():
     if not TOKEN:
         raise RuntimeError("BOT_TOKEN (or TELEGRAM_BOT_TOKEN) environment variable is required")
     app = Application.builder().token(TOKEN).build()
+
+    # Schedule every message sent by the bot for deletion after two hours.
+    original_send_message = Bot.send_message
+    original_send_photo = Bot.send_photo
+
+    async def send_message_with_expiry(self, *args, **kwargs):
+        message = await original_send_message(self, *args, **kwargs)
+        app.job_queue.run_once(
+            delete_message_later, when=7200,
+            data=(message.chat_id, message.message_id)
+        )
+        return message
+
+    async def send_photo_with_expiry(self, *args, **kwargs):
+        message = await original_send_photo(self, *args, **kwargs)
+        app.job_queue.run_once(
+            delete_message_later, when=7200,
+            data=(message.chat_id, message.message_id)
+        )
+        return message
+
+    Bot.send_message = send_message_with_expiry
+    Bot.send_photo = send_photo_with_expiry
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("id", myid))
     app.add_handler(CommandHandler("getqr", getqr))
@@ -221,6 +259,7 @@ def main():
     app.add_handler(CommandHandler("help", help_cmd))
     app.add_handler(CallbackQueryHandler(buttons))
     app.add_handler(MessageHandler(filters.PHOTO, photo_handler))
+    app.add_handler(MessageHandler(filters.ALL, track_incoming_message), group=1)
     app.run_polling()
 
 if __name__ == "__main__":
